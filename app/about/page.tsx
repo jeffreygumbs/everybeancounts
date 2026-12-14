@@ -1,184 +1,169 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { FaArrowRight, FaAward, FaCheckCircle, FaHeart, FaSearch } from 'react-icons/fa';
 import MotionWrapper from '../components/motion/MotionWrapper';
-import { scaleOnHover } from '../components/motion/variants';
+
+const values = [
+  {
+    icon: FaSearch,
+    title: 'Meticulous review',
+    description: 'An extensive review process helps keep records accurate and expenses properly captured.',
+  },
+  {
+    icon: FaAward,
+    title: 'High standards',
+    description: 'Our policies and procedures are designed to exceed professional accounting expectations.',
+  },
+  {
+    icon: FaHeart,
+    title: 'Community care',
+    description: 'We believe business success should also create positive impact in the communities around us.',
+  },
+];
 
 export default function About() {
-  const fadeInUp = {
-    initial: { opacity: 0, y: 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6 }
-  };
-
-  const imageAnimation = {
-    initial: { opacity: 0, scale: 0.8 },
-    animate: { 
-      opacity: 1, 
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
-    },
-    hover: {
-      scale: 1.05,
-      transition: {
-        duration: 0.3
-      }
-    }
-  };
-
   return (
-    <main className="pt-24">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-[#5C2E2C] to-[#5C2E2C]/90 text-white py-20">
-        <div className="container mx-auto px-4">
-          <MotionWrapper type="slide" direction="left">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6">About Us</h1>
-            <div className="max-w-3xl">
-              <motion.div 
-                className="bg-white/10 backdrop-blur-sm rounded-lg p-8"
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <h2 className="text-2xl font-semibold mb-4">Mission Statement</h2>
-                <p className="text-lg italic">
-                  Our mission is to help our clients take their business to the next level of success through our
-                  professional services. We also strive to give back to our community through various
-                  philanthropic organizations aiming to improve the lives of others.
-                </p>
-              </motion.div>
-            </div>
-          </MotionWrapper>
-        </div>
-      </section>
-
-      {/* Main Content */}
-      <section className="py-16">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            {/* Left Column - Images */}
+    <main>
+      <section className="page-hero pt-32">
+        <div className="container-modern relative z-10 pb-20 pt-10 sm:pb-24">
+          <div className="grid gap-10 lg:grid-cols-[1fr_0.7fr] lg:items-end">
             <MotionWrapper type="slide" direction="left">
-              <motion.div 
-                className="rounded-lg overflow-hidden shadow-lg"
-                variants={imageAnimation}
-                whileHover="hover"
-              >
-                <Image
-                  src="/aboutImage1.png"
-                  alt="Professional Handshake"
-                  width={600}
-                  height={400}
-                  className="w-full object-cover"
-                />
-              </motion.div>
+              <p className="eyebrow border-white/15 bg-white/10 text-rose-light">About us</p>
+              <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-6xl">
+                Every bean truly does count.
+              </h1>
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-white/75 sm:text-xl sm:leading-9">
+                We are an Edmonton-based accounting firm serving clients across Canada with careful, professional, and reasonably priced accounting services.
+              </p>
             </MotionWrapper>
-
-            {/* Right Column - Text Content */}
-            <MotionWrapper type="slide" direction="right" className="space-y-8">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-              >
-                <h2 className="text-2xl font-bold text-[#5C2E2C] mb-4">About Us: Every Bean Counts</h2>
-                <p className="text-gray-700 mb-4">
-                  At <span className="font-semibold">Every Bean Counts</span>, we believe that every bean truly does count so we work to make it count for you!
-                </p>
-                <p className="text-gray-700 mb-4">
-                  We are an Edmonton based accounting firm serving clients from Edmonton and across Canada. Serving clients from across the nation is made possible because much of our work is done electronically.
-                </p>
-                <p className="text-gray-700 mb-4">
-                  We use an extensive review process so that your records are kept accurately and no expenses are missing. This helps to maximize your tax savings while staying within CRA&apos;s limits.
-                </p>
-                <p className="text-gray-700">
-                  Our policies and procedures exceed the high standards and expectations that professional accounting firms must abide by thereby making sure that your taxes are filed with the greatest accuracy. We provide top-notch and professional services at reasonable prices to make Every Bean Count for you.
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-              >
-                <p className="text-gray-700">
-                  Employees of Every Bean Counts spend many hours in training so they might become skilled at what they do and to maximize efficiency, therefore saving you money. A Senior Accountant reviews all work completed by employees for accuracy and completeness.
-                </p>
-              </motion.div>
-            </MotionWrapper>
-          </div>
-        </div>
-      </section>
-
-      {/* Team Section */}
-      <section className="py-16 bg-[#EDCFD1]/10">
-        <div className="container mx-auto px-4">
-          <MotionWrapper>
-            <h2 className="text-3xl font-bold text-[#5C2E2C] mb-12 text-center">Our Leadership</h2>
-          </MotionWrapper>
-          <div className="max-w-4xl mx-auto">
-            <motion.div 
-              className="bg-white rounded-lg shadow-xl overflow-hidden"
+            <motion.div
+              className="rounded-[2rem] border border-white/10 bg-white/[0.07] p-7 backdrop-blur"
               initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
             >
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
-                <motion.div 
-                  className="relative"
-                  variants={imageAnimation}
-                  initial="initial"
-                  whileInView="animate"
-                  whileHover="hover"
-                  viewport={{ once: true }}
-                >
-                  <Image
-                    src="/Sunni.png"
-                    alt="Sunni Stephan"
-                    width={400}
-                    height={500}
-                    className="rounded-lg shadow-lg"
-                  />
-                </motion.div>
-                <MotionWrapper className="space-y-4">
-                  <h3 className="text-2xl font-bold text-[#5C2E2C]">Sunni Stephan, B.Comm., Owner</h3>
-                  <p className="text-gray-700">
-                    Sunni is the founder and owner of <span className="font-semibold">Every Bean Counts Inc</span>. Over the years, she has successfully run several businesses and so knows what it takes to be successful. She loves her work and is dedicated to doing it right!
-                  </p>
-                  <p className="text-gray-700">
-                    Sunni has a degree in accounting from the University of Alberta in Edmonton, and has also worked with one of Alberta&apos;s largest Chartered Accounting firms where she gained experience in several areas of tax and business administration.
-                  </p>
-                  <p className="text-gray-700">
-                    With over 14 years of experience in public accounting and additional experience in related work throughout several industries, she knows the processes that are so important to running a healthy and profitable business. Clients are happy to have her educate them on these processes so that they may reduce stress and save money on their tax preparation fees.
-                  </p>
-                </MotionWrapper>
-              </div>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-rose-light">Mission</p>
+              <p className="mt-4 font-display text-2xl font-semibold leading-snug">
+                Help clients reach the next level of success while giving back to organizations that improve lives.
+              </p>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-16 bg-[#5C2E2C] text-white">
-        <motion.div 
-          className="container mx-auto px-4 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <motion.p 
-            className="text-2xl md:text-3xl font-bold mb-4"
-            whileHover={{ scale: 1.05 }}
-          >
-            780-758-8776
-          </motion.p>
-          <p className="text-xl mb-2">Professional Service, at a Reasonable Price!</p>
-          <p className="text-lg italic">Taking Care of Our Clients, One Bean at a Time.</p>
-        </motion.div>
+      <section className="section-padding bg-white/55">
+        <div className="container-modern">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <MotionWrapper type="slide" direction="left" className="relative">
+              <div className="absolute -inset-5 rounded-[3rem] bg-rose-light/25 blur-2xl" />
+              <div className="relative overflow-hidden rounded-[2.5rem] shadow-soft">
+                <Image
+                  src="/aboutImage1.png"
+                  alt="Professional handshake"
+                  width={700}
+                  height={520}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </MotionWrapper>
+
+            <MotionWrapper type="slide" direction="right" className="space-y-7">
+              <p className="eyebrow">Who we are</p>
+              <h2 className="display-lg">Experienced accounting, delivered personally.</h2>
+              <div className="space-y-5 text-lg leading-8 text-muted">
+                <p>
+                  At Every Bean Counts, we work to make every bean count for you. Much of our work is completed electronically, allowing us to serve clients in Edmonton and across Canada efficiently.
+                </p>
+                <p>
+                  Our review process is designed to keep records accurate, identify missing expenses, and ensure eligible deductions and credits are carefully considered within CRA guidelines.
+                </p>
+                <p>
+                  Every engagement is completed with professional care, clear communication, and a practical understanding of what small businesses need.
+                </p>
+              </div>
+            </MotionWrapper>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container-modern">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">How we work</p>
+            <h2 className="display-lg mt-5">Care built into every file.</h2>
+          </div>
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {values.map((value, index) => {
+              const Icon = value.icon;
+              return (
+                <MotionWrapper key={value.title} delay={index * 0.08} className="h-full">
+                  <div className="card-modern h-full text-center">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blush/70 text-2xl text-espresso">
+                      <Icon />
+                    </div>
+                    <h3 className="mt-6 text-xl font-bold text-espresso">{value.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-muted">{value.description}</p>
+                  </div>
+                </MotionWrapper>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding bg-sand/60">
+        <div className="container-modern">
+          <div className="grid items-center gap-10 overflow-hidden rounded-[2.5rem] bg-white/80 shadow-card ring-1 ring-espresso/5 lg:grid-cols-[0.45fr_0.55fr]">
+            <div className="relative h-full min-h-[420px]">
+              <Image
+                src="/Sunni.png"
+                alt="Sunni Stephan, owner of Every Bean Counts"
+                fill
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="p-8 sm:p-12 lg:py-16 lg:pr-16">
+              <p className="eyebrow">Leadership</p>
+              <h2 className="display-md mt-5">Sunni Stephan, B.Comm.</h2>
+              <p className="mt-2 text-sm font-bold uppercase tracking-[0.18em] text-rose-dark">Founder & Owner</p>
+              <div className="mt-7 space-y-5 leading-8 text-muted">
+                <p>
+                  Sunni is the founder and owner of Every Bean Counts Inc. Having successfully run several businesses, she understands firsthand what it takes to build and maintain a healthy company.
+                </p>
+                <p>
+                  She holds a degree in accounting from the University of Alberta and gained experience with one of Alberta’s largest Chartered Accounting firms across tax and business administration.
+                </p>
+                <p>
+                  With more than 14 years in public accounting and experience across several industries, Sunni helps clients understand important processes so they can reduce stress and manage costs confidently.
+                </p>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {['14+ years experience', 'University of Alberta', 'Small business specialist'].map((badge) => (
+                  <span key={badge} className="inline-flex items-center gap-2 rounded-full bg-blush/60 px-4 py-2 text-xs font-bold text-espresso">
+                    <FaCheckCircle className="text-rose-dark" /> {badge}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container-modern">
+          <div className="rounded-[2.5rem] bg-espresso p-8 text-center text-white shadow-soft sm:p-12">
+            <h2 className="font-display text-4xl font-semibold sm:text-5xl">Ready to work together?</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-white/70">
+              Professional service, at a reasonable price — taking care of our clients, one bean at a time.
+            </p>
+            <Link href="/contact" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-bold text-espresso transition hover:-translate-y-0.5 hover:bg-cream">
+              Contact us <FaArrowRight className="text-xs" />
+            </Link>
+          </div>
+        </div>
       </section>
     </main>
   );

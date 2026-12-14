@@ -18,13 +18,13 @@ export default function Incorporation() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-[#5C2E2C] to-[#CB9FA5] text-white">
-        <div className="container mx-auto px-4 py-20">
+      <div className="bg-gradient-to-r from-[#2B1714] to-[#A96770] text-white">
+        <div className="container-modern py-20">
           <div className="flex flex-col md:flex-row items-center gap-8">
             <MotionWrapper type="slide" direction="left" className="flex-1">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-[-0.03em] mb-6">
                 Professional Incorporation Services
               </h1>
               <p className="text-xl mb-8">
@@ -54,13 +54,13 @@ export default function Incorporation() {
       </div>
 
       {/* Main Content */}
-      <div className="container mx-auto px-4 py-16">
+      <div className="container-modern py-16">
         {/* Service Description */}
         <MotionWrapper className="max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl font-bold text-[#5C2E2C] mb-6">
+          <h2 className="font-display text-3xl font-semibold text-espresso mb-6">
             Why Choose Our Incorporation Services?
           </h2>
-          <p className="text-gray-700 mb-8">
+          <p className="text-muted mb-8">
             Depending on your specific needs, you may want to consider incorporating your business. 
             Every Bean Counts will go through the advantages and disadvantages with you, and then 
             apply them to your situation. Our firm will then help you take care of all of the steps 
@@ -85,8 +85,8 @@ export default function Incorporation() {
               variants={cardVariants}
               {...scaleOnHover}
             >
-              <FaCheckCircle className="text-[#5C2E2C] text-2xl mb-4" />
-              <p className="text-gray-700">{benefit}</p>
+              <FaCheckCircle className="text-espresso text-2xl mb-4" />
+              <p className="text-muted">{benefit}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -96,7 +96,7 @@ export default function Incorporation() {
           {/* Consultation CTA */}
           <MotionWrapper type="slide" direction="left">
             <motion.div 
-              className="bg-[#5C2E2C] text-white rounded-lg p-8 text-center"
+              className="bg-espresso text-white rounded-lg p-8 text-center"
               {...scaleOnHover}
             >
               <FaPhone className="text-4xl mx-auto mb-4" />
@@ -104,7 +104,7 @@ export default function Incorporation() {
               <p className="mb-6">Call Today to Book Your FREE Initial Consultation</p>
               <motion.a
                 href="tel:780-758-8776"
-                className="inline-block bg-white text-[#5C2E2C] px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-300"
+                className="inline-block bg-white text-espresso px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors duration-300"
                 {...scaleOnHover}
               >
                 780-758-8776
@@ -115,7 +115,7 @@ export default function Incorporation() {
           {/* Pricing CTA */}
           <MotionWrapper type="slide" direction="right">
             <motion.div 
-              className="bg-[#CB9FA5] text-white rounded-lg p-8 text-center"
+              className="bg-rose text-white rounded-lg p-8 text-center"
               {...scaleOnHover}
             >
               <FaCalculator className="text-4xl mx-auto mb-4" />
@@ -128,7 +128,7 @@ export default function Incorporation() {
 
         {/* Bottom Tagline */}
         <MotionWrapper className="text-center mt-16">
-          <p className="text-xl text-gray-700 italic">
+          <p className="text-xl text-muted italic">
             Taking Care of Our Clients, One Bean at a Time.
           </p>
         </MotionWrapper>

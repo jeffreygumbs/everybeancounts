@@ -1,21 +1,61 @@
-import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Inter, Playfair_Display } from 'next/font/google'
+import Image from 'next/image'
+import Link from 'next/link'
 import Nav from '@/components/Nav'
+import logo from '@/public/EBC-Logo.svg'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-display' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.everybeancounts.ca'),
   title: {
     default: 'Every Bean Counts - Edmonton Accountants',
     template: '%s | Every Bean Counts'
   },
-  description: 'Professional accounting services in Edmonton specializing in small business tax, bookkeeping, and financial statements.',
-  keywords: ['Edmonton Accountants', 'Small Business Tax', 'Bookkeeping', 'Financial Statements', 'Payroll Services'],
+  description: 'Professional accounting services in Edmonton specializing in small business tax, bookkeeping, payroll, personal tax, and financial statements.',
+  keywords: ['Edmonton Accountants', 'Small Business Tax', 'Bookkeeping', 'Financial Statements', 'Payroll Services', 'Personal Tax Edmonton'],
   authors: [{ name: 'Every Bean Counts' }],
-  viewport: 'width=device-width, initial-scale=1',
-  robots: 'index, follow',
+  creator: 'Every Bean Counts',
+  publisher: 'Every Bean Counts',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_CA',
+    url: 'https://www.everybeancounts.ca',
+    siteName: 'Every Bean Counts',
+    title: 'Every Bean Counts - Edmonton Accountants',
+    description: 'Professional accounting services in Edmonton specializing in small business tax, bookkeeping, payroll, personal tax, and financial statements.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 }
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+}
+
+const footerLinks = [
+  { name: 'About', href: '/about' },
+  { name: 'Services', href: '/services' },
+  { name: 'Resources', href: '/resources' },
+  { name: 'Testimonials', href: '/testimonials' },
+  { name: 'Community', href: '/community' },
+  { name: 'Careers', href: '/employment' },
+]
 
 export default function RootLayout({
   children,
@@ -24,46 +64,52 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen flex flex-col`}>
+      <body className={`${inter.variable} ${playfair.variable} min-h-screen font-sans`}>
         <Nav />
-        {children}
-        <footer className="mt-auto bg-[#5C2E2C] text-white py-12">
-          <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-              {/* Company Info */}
-              <div className="text-center md:text-left">
-                <h3 className="text-xl font-semibold mb-4">Every Bean Counts</h3>
-                <p className="text-gray-300">Taking Care of Our Clients,</p>
-                <p className="text-gray-300">One Bean at a Time.</p>
-                <p className="mt-4 text-gray-300">(780) 758-8776</p>
+        <main className="min-h-screen">{children}</main>
+        <footer className="relative overflow-hidden bg-espresso-dark text-white">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_10%,rgba(169,103,112,0.28),transparent_28rem),radial-gradient(circle_at_85%_70%,rgba(200,150,90,0.18),transparent_24rem)]" />
+          <div className="container-modern relative py-16 sm:py-20">
+            <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr_1fr] lg:items-start">
+              <div>
+                <Link href="/" className="inline-flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-5 shadow-card">
+                  <Image src={logo} alt="Every Bean Counts" className="h-11 w-auto" priority />
+                </Link>
+                <p className="mt-6 max-w-md font-display text-3xl font-semibold leading-tight">
+                  Thoughtful accounting for ambitious small businesses.
+                </p>
+                <p className="mt-4 max-w-md text-sm leading-7 text-white/70">
+                  Taking care of our clients, one bean at a time.
+                </p>
               </div>
 
-              {/* Quick Links */}
-              <div className="text-center">
-                <h3 className="text-xl font-semibold mb-4">Quick Links</h3>
-                <nav className="space-y-2">
-                  <p><a href="/employment" className="text-gray-300 hover:text-white transition-colors">Employment</a></p>
-                  <p><a href="/community" className="text-gray-300 hover:text-white transition-colors">Community</a></p>
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-rose-light">Explore</h3>
+                <nav className="mt-5 grid grid-cols-2 gap-x-8 gap-y-3">
+                  {footerLinks.map((link) => (
+                    <Link key={link.name} href={link.href} className="text-sm text-white/70 transition hover:text-white">
+                      {link.name}
+                    </Link>
+                  ))}
                 </nav>
               </div>
 
-              {/* Contact Info */}
-              <div className="text-center md:text-right">
-                <h3 className="text-xl font-semibold mb-4">Contact Us</h3>
-                <p className="text-gray-300">Edmonton, Alberta</p>
-                <p className="text-gray-300">Canada</p>
-                <p className="mt-4">
-                  <a href="mailto:info@everybeancounts.ca" className="text-gray-300 hover:text-white transition-colors">
-                    info@everybeancounts.ca
-                  </a>
-                </p>
+              <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur">
+                <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-rose-light">Contact</h3>
+                <div className="mt-5 space-y-3 text-sm text-white/75">
+                  <p>Edmonton, Alberta<br />Meetings by appointment</p>
+                  <p><a href="tel:+17807588776" className="transition hover:text-white">(780) 758-8776</a></p>
+                  <p><a href="mailto:info@everybeancounts.ca" className="transition hover:text-white">info@everybeancounts.ca</a></p>
+                </div>
+                <Link href="/contact" className="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-espresso transition hover:-translate-y-0.5 hover:bg-rose-light">
+                  Book a consultation
+                </Link>
               </div>
             </div>
 
-            <div className="border-t border-gray-700 pt-8">
-              <p className="text-center text-gray-300">
-                &copy; {new Date().getFullYear()} Every Bean Counts. All rights reserved.
-              </p>
+            <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
+              <p>&copy; {new Date().getFullYear()} Every Bean Counts. All rights reserved.</p>
+              <p>Professional service, at a reasonable price.</p>
             </div>
           </div>
         </footer>

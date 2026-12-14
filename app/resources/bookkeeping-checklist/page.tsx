@@ -5,12 +5,12 @@ import { motion } from 'framer-motion';
 
 export default function BookkeepingChecklist() {
   const checklistItems = [
-    'Copy of last year\'s tax return and financial statements or a copy or your electronic bookkeeping file and any passwords needed to access the information',
+    'Copy of last year\'s tax return and financial statements, or a copy of your electronic bookkeeping file and any passwords needed to access the information',
     'Certificate and Articles of incorporation',
     'Share structure of the company, including percentage ownership of each person and SINs of each person who owns more than 10%',
     'Copies of invoices or a daily summary of income',
     'All bank statements and returned cheques or cheque stubs for the year',
-    'Deposit slips or deposit book so that income can be matched with deposits to bank',
+    'Deposit slips or a deposit book so that income can be matched with bank deposits',
     'Capital Asset listing',
     'Expense receipts',
     'Expenses and mileage amounts for company vehicles or for personally owned vehicles that are used for business purposes. Please give both business mileage and personal mileage totals',
@@ -26,14 +26,14 @@ export default function BookkeepingChecklist() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="bg-gradient-to-b from-[#5C2E2C] to-[#5C2E2C]/90 text-white py-20"
+        className="page-hero pt-32 pb-20"
       >
-        <div className="container mx-auto px-4">
+        <div className="container-modern">
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-4xl md:text-5xl font-bold mb-6"
+            className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-[-0.03em] mb-6"
           >
             Bookkeeping Checklist
           </motion.h1>
@@ -46,19 +46,20 @@ export default function BookkeepingChecklist() {
             <p className="text-lg mb-4">
               Below is a list of the information needed in order to complete your bookkeeping. Please review the following and bring in the documentation that applies to your situation.
             </p>
-            <a 
-              href="#" 
-              className="text-white hover:text-[#CB9FA5] underline"
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
             >
-              Printer Friendly Version
-            </a>
+              Printer friendly version
+            </button>
           </motion.div>
         </div>
       </motion.section>
 
       {/* Main Content */}
       <section className="py-16">
-        <div className="container mx-auto px-4">
+        <div className="container-modern">
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -71,9 +72,9 @@ export default function BookkeepingChecklist() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="bg-white rounded-lg shadow-lg p-8 mb-12"
+              className="card-modern mb-12"
             >
-              <h2 className="text-2xl font-bold text-[#5C2E2C] mb-8">Required Documentation</h2>
+              <h2 className="font-display text-2xl font-semibold text-espresso mb-8">Required Documentation</h2>
               <div className="space-y-4">
                 {checklistItems.map((item, index) => (
                   <motion.div 
@@ -85,11 +86,11 @@ export default function BookkeepingChecklist() {
                     className="flex items-start space-x-4 p-4 rounded-lg hover:bg-gray-50 transition-colors"
                   >
                     <div className="flex-shrink-0 mt-1">
-                      <div className="w-6 h-6 border-2 border-[#5C2E2C] rounded-full flex items-center justify-center">
-                        <div className="w-3 h-3 bg-[#CB9FA5] rounded-full"></div>
+                      <div className="w-6 h-6 border-2 border-espresso rounded-full flex items-center justify-center">
+                        <div className="w-3 h-3 bg-rose rounded-full"></div>
                       </div>
                     </div>
-                    <p className="text-gray-700 flex-grow">{item}</p>
+                    <p className="text-muted flex-grow">{item}</p>
                   </motion.div>
                 ))}
               </div>
@@ -101,14 +102,14 @@ export default function BookkeepingChecklist() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="bg-[#EDCFD1]/20 rounded-lg p-8 text-center"
+              className="bg-blush/20 rounded-lg p-8 text-center"
             >
-              <p className="text-gray-700 mb-6">
-                Call <a href="tel:780-758-8776" className="text-[#5C2E2C] font-semibold hover:text-[#CB9FA5] transition-colors">780-758-8776</a> or email us at{' '}
-                <a href="mailto:info@everybeancounts.ca" className="text-[#5C2E2C] font-semibold hover:text-[#CB9FA5] transition-colors">info@everybeancounts.ca</a>
+              <p className="text-muted mb-6">
+                Call <a href="tel:780-758-8776" className="text-espresso font-semibold hover:text-rose transition-colors">780-758-8776</a> or email us at{' '}
+                <a href="mailto:info@everybeancounts.ca" className="text-espresso font-semibold hover:text-rose transition-colors">info@everybeancounts.ca</a>
                 {' '}to make an appointment to bring in your bookkeeping records and Annual Return form.
               </p>
-              <p className="text-gray-700">
+              <p className="text-muted">
                 It is a pleasure to be of service to you. We look forward to our continuing relationship with you in helping to bring your business to the next level of success because... Every Bean Counts.
               </p>
             </motion.div>

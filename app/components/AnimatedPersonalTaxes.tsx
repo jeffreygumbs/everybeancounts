@@ -13,14 +13,14 @@ interface AnimatedPersonalTaxesProps {
 export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxesProps) {
   return (
     <motion.main 
-      className="min-h-screen bg-white"
+      className="min-h-screen bg-cream"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
     >
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-[#5C2E2C] to-[#CB9FA5] text-white">
-        <div className="container mx-auto px-4 py-20">
+      <div className="bg-gradient-to-r from-[#2B1714] to-[#A96770] text-white">
+        <div className="container-modern py-20">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12">
             <motion.div 
               className="flex-1"
@@ -28,11 +28,11 @@ export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxe
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-[-0.03em] mb-6">
                 Personal Tax Services
               </h1>
               <p className="text-xl mb-8">
-                Expert tax preparation and planning services for individuals and families. We help you maximize your returns while ensuring compliance.
+                Expert tax preparation and planning services for individuals and families. We prepare accurate returns while helping you remain compliant.
               </p>
               <div className="bg-white/10 backdrop-blur-md rounded-lg p-6 inline-block">
                 <p className="text-2xl font-semibold">Starting at only $99.95</p>
@@ -59,7 +59,7 @@ export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxe
       </div>
 
       {/* Main Content */}
-      <div className="container mx-auto px-4 py-16">
+      <div className="container-modern py-16">
         {/* Service Description */}
         <motion.div 
           className="max-w-3xl mx-auto mb-16"
@@ -68,13 +68,13 @@ export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxe
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl font-bold text-[#5C2E2C] mb-6">
+          <h2 className="font-display text-3xl font-semibold text-espresso mb-6">
             Expert Tax Solutions
           </h2>
-          <p className="text-gray-700 mb-4">
+          <p className="text-muted mb-4">
             Our personal tax services are designed to make tax season stress-free. We work with our 
             clients to identify key tax planning opportunities to minimize your current and future tax 
-            liabilities and to get you the refund you deserve.
+            liabilities while helping you claim the deductions and credits you are entitled to.
           </p>
         </motion.div>
 
@@ -95,28 +95,28 @@ export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxe
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <FaCheckCircle className="text-[#5C2E2C] text-2xl mb-4" />
-              <p className="text-gray-700">{service}</p>
+              <FaCheckCircle className="text-espresso text-2xl mb-4" />
+              <p className="text-muted">{service}</p>
             </motion.div>
           ))}
         </motion.div>
 
         {/* Tax Checklist CTA */}
         <motion.div 
-          className="bg-gray-50 rounded-lg p-8 mb-16"
+          className="surface-muted p-8 mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
           <div className="max-w-3xl mx-auto text-center">
-            <h3 className="text-2xl font-bold text-[#5C2E2C] mb-6">
+            <h3 className="font-display text-2xl font-semibold text-espresso mb-6">
               Prepare for Tax Season
             </h3>
-            <p className="text-gray-700 mb-8">
+            <p className="text-muted mb-8">
               Download our personal tax checklist to ensure you have all the documents ready.
             </p>
-            <Link href="/resources/personal-tax-checklist" className="inline-flex items-center gap-2 bg-[#5C2E2C] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#CB9FA5] transition-colors duration-300">
+            <Link href="/resources/personal-tax-checklist" className="inline-flex items-center gap-2 bg-espresso text-white px-6 py-3 rounded-lg font-semibold hover:bg-rose transition-colors duration-300">
               Download Tax Checklist
               <FaArrowRight />
             </Link>
@@ -133,7 +133,7 @@ export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxe
         >
           {/* Consultation CTA */}
           <motion.div 
-            className="bg-[#5C2E2C] text-white rounded-lg p-8 text-center"
+            className="bg-espresso text-white rounded-lg p-8 text-center"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -144,7 +144,7 @@ export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxe
             <p className="mb-6">Call Today to Book Your FREE Initial Consultation</p>
             <a
               href="tel:780-758-8776"
-              className="inline-block bg-white text-[#5C2E2C] px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300"
+              className="inline-block bg-white text-espresso px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-300"
             >
               780-758-8776
             </a>
@@ -152,7 +152,7 @@ export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxe
 
           {/* Value Proposition */}
           <motion.div 
-            className="bg-[#CB9FA5] text-white rounded-lg p-8 text-center"
+            className="bg-rose text-white rounded-lg p-8 text-center"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -175,7 +175,7 @@ export default function AnimatedPersonalTaxes({ services }: AnimatedPersonalTaxe
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-xl text-gray-700 italic">
+          <p className="text-xl text-muted italic">
             Taking Care of Your Taxes, One Bean at a Time.
           </p>
         </motion.div>

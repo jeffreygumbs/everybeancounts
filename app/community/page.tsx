@@ -33,20 +33,20 @@ export default function Community() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       {/* Hero Section */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="bg-gradient-to-r from-[#5C2E2C] to-[#CB9FA5] text-white py-20"
+        className="page-hero pt-32 pb-20"
       >
-        <div className="container mx-auto px-4">
+        <div className="container-modern">
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-4xl md:text-5xl font-bold text-center mb-6"
+            className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-[-0.03em] text-center mb-6"
           >
             Environmental & Community Initiatives
           </motion.h1>
@@ -54,14 +54,14 @@ export default function Community() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
-            className="text-lg text-center max-w-3xl mx-auto"
+            className="text-lg sm:text-xl leading-8 sm:leading-9 text-white/75 text-center max-w-3xl mx-auto"
           >
             Making a positive impact on our environment and community
           </motion.p>
         </div>
       </motion.div>
 
-      <div className="container mx-auto px-4 py-16">
+      <div className="container-modern py-16">
         {/* Environmental Initiatives Section */}
         <motion.section
           initial={{ opacity: 0 }}
@@ -73,12 +73,12 @@ export default function Community() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold text-[#5C2E2C] mb-8 text-center"
+            className="font-display text-3xl font-semibold text-espresso mb-8 text-center"
           >
             Environmental Initiatives
           </motion.h2>
           
-          <motion.p className="text-gray-700 mb-8 text-center max-w-4xl mx-auto">
+          <motion.p className="text-muted mb-8 text-center max-w-4xl mx-auto">
             While Every Bean Counts is already an environmentally friendly company, with very little printing, refuse
             production or utility usage, we strive to give back to the environment through the following steps:
           </motion.p>
@@ -94,10 +94,10 @@ export default function Community() {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="flex items-center space-x-4 bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
+                className="flex items-center space-x-4 rounded-[1.5rem] border border-espresso/10 bg-white/85 p-4 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-soft"
               >
-                <span className="text-[#5C2E2C] text-xl">{step.icon}</span>
-                <p className="text-gray-700">{step.text}</p>
+                <span className="text-espresso text-xl">{step.icon}</span>
+                <p className="text-muted">{step.text}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -114,25 +114,25 @@ export default function Community() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold text-[#5C2E2C] mb-8 text-center"
+            className="font-display text-3xl font-semibold text-espresso mb-8 text-center"
           >
             Community Initiatives
           </motion.h2>
 
-          <motion.div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8 mb-12">
-            <p className="text-gray-700 mb-8">
+          <motion.div className="max-w-4xl mx-auto card-modern mb-12">
+            <p className="text-muted mb-8">
               Every Bean Counts is committed to actively supporting our communities because there is great need for
               both financial and volunteer support from the business community. Therefore we proudly donate a portion
               of net income back to various local charities. We also donate to some international charities and
               organizations that we find particularly impressive.
             </p>
             
-            <p className="text-gray-700 mb-8">
+            <p className="text-muted mb-8">
               After researching various organizations, Every Bean Counts chooses one or two charities each year to
               donate its time and money to.
             </p>
 
-            <h3 className="text-xl font-semibold text-[#5C2E2C] mb-4">Currently Supporting:</h3>
+            <h3 className="text-xl font-bold text-espresso mb-4">Organizations Supported Include:</h3>
             
             <motion.div
               variants={containerVariants}
@@ -143,10 +143,10 @@ export default function Community() {
             >
               <motion.div 
                 variants={itemVariants}
-                className="bg-gray-50 p-6 rounded-lg"
+                className="rounded-[1.5rem] bg-sand/70 p-6 ring-1 ring-espresso/5"
               >
-                <h4 className="font-semibold text-[#5C2E2C] mb-2">Hope Mission</h4>
-                <p className="text-gray-700">
+                <h4 className="font-semibold text-espresso mb-2">Hope Mission</h4>
+                <p className="text-muted">
                   A local charity that supports the homeless and less advantaged through shelters, food,
                   and various community programs.
                 </p>
@@ -154,10 +154,10 @@ export default function Community() {
 
               <motion.div 
                 variants={itemVariants}
-                className="bg-gray-50 p-6 rounded-lg"
+                className="rounded-[1.5rem] bg-sand/70 p-6 ring-1 ring-espresso/5"
               >
-                <h4 className="font-semibold text-[#5C2E2C] mb-2">Plan International</h4>
-                <p className="text-gray-700">
+                <h4 className="font-semibold text-espresso mb-2">Plan International</h4>
+                <p className="text-muted">
                   An international charity dedicated to equal education for girls abroad. The result is
                   that there is less violent conflict, underage marriages, and trafficking of young girls.
                 </p>
@@ -175,9 +175,9 @@ export default function Community() {
           className="text-center max-w-4xl mx-auto"
         >
           <div className="space-y-2">
-            <p className="text-xl font-semibold text-[#5C2E2C]">Call Us: (780) 758-8776</p>
-            <p className="text-gray-600 italic">Environmentally Responsible, Community Oriented.</p>
-            <p className="text-gray-600 italic">Taking Care of Our Clients, One Bean at a Time.</p>
+            <p className="text-xl font-bold text-espresso">Call Us: (780) 758-8776</p>
+            <p className="text-muted italic">Environmentally Responsible, Community Oriented.</p>
+            <p className="text-muted italic">Taking Care of Our Clients, One Bean at a Time.</p>
           </div>
         </motion.div>
       </div>

@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import Bannar1 from '@/public/Banner-1.svg';
+import accountingIllustration from '@/public/accounting-illustration.webp';
 
 const bannerAnimation = {
   initial: { 
@@ -54,7 +54,7 @@ export default function AnimatedBanner() {
         animate="animate"
       >
         <Image
-          src={Bannar1}
+          src={accountingIllustration}
           alt="Every Bean Counts illustration"
           fill
           className="object-contain"

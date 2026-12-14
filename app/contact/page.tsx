@@ -1,81 +1,159 @@
 import React from 'react';
-import { FaPhone, FaMapMarkerAlt, FaClock } from 'react-icons/fa';
+import Link from 'next/link';
+import { FaArrowRight, FaCalendarCheck, FaClock, FaEnvelope, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
+import type { IconType } from 'react-icons';
 
-const businessHours = [
-  { day: 'Monday', hours: '9:30 a.m.–5 p.m.' },
-  { day: 'Tuesday', hours: '9:30 a.m.–5 p.m.' },
-  { day: 'Wednesday', hours: '9:30 a.m.–5 p.m.' },
-  { day: 'Thursday', hours: '9:30 a.m.–5 p.m.' },
-  { day: 'Friday', hours: '9:30 a.m.–5 p.m.' },
-  { day: 'Saturday', hours: 'Closed' },
-  { day: 'Sunday', hours: 'Closed' },
+const availability = [
+  { label: 'Appointment availability', value: 'Monday – Friday, 9 a.m. – 6 p.m.' },
+  { label: 'Office hours', value: 'By appointment only' },
+  { label: 'Meeting location', value: 'Your place of business or another agreed location' },
+  { label: 'Outside regular hours', value: 'Limited accommodation may be available when necessary' },
+];
+
+const contactMethods: Array<{
+  icon: IconType;
+  label: string;
+  value: string;
+  detail: string;
+  href?: string;
+}> = [
+  {
+    icon: FaPhone,
+    label: 'Phone or text',
+    value: '(780) 758-8776',
+    detail: 'Call or text to arrange a convenient appointment time.',
+    href: 'tel:+17807588776',
+  },
+  {
+    icon: FaEnvelope,
+    label: 'Email',
+    value: 'info@everybeancounts.ca',
+    detail: 'Send questions, documents, or appointment requests.',
+    href: 'mailto:info@everybeancounts.ca',
+  },
+  {
+    icon: FaMapMarkerAlt,
+    label: 'Service area',
+    value: 'Edmonton, Alberta',
+    detail: 'Serving Edmonton and clients across Canada electronically.',
+  },
+];
+
+const appointmentSteps = [
+  ['Reach out', 'Call, text, or email us with the service you need and your preferred appointment time.'],
+  ['Choose a meeting format', 'Meet at your place of business or another agreed location, or work with us electronically.'],
+  ['Prepare your documents', 'Use the relevant checklist to gather your records before your appointment or submission.'],
 ];
 
 export default function Contact() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-[#5C2E2C] to-[#CB9FA5] text-white py-20">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-center mb-6">Contact Us</h1>
-          <p className="text-lg text-center max-w-3xl mx-auto">
-            Get in touch with us for all your accounting and tax needs
-          </p>
+    <main>
+      <section className="page-hero pt-32">
+        <div className="container-modern relative z-10 pb-20 pt-10 sm:pb-24">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="eyebrow border-white/15 bg-white/10 text-rose-light">Contact</p>
+            <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] tracking-[-0.03em] sm:text-6xl">
+              Let’s talk about what you need next.
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/75 sm:text-xl">
+              Whether you need help with corporate taxes, bookkeeping, payroll, or a personal return, we’re ready to help you move forward with clarity.
+            </p>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Contact Information Section */}
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Contact Details */}
-          <div className="space-y-8">
-            <div className="flex items-start space-x-4">
-              <FaMapMarkerAlt className="text-[#5C2E2C] text-2xl mt-1" />
-              <div>
-                <h3 className="text-xl font-semibold text-[#5C2E2C] mb-2">Address</h3>
-                <p className="text-gray-700">4408 97 St NW</p>
-                <p className="text-gray-700">Edmonton, AB T6E 5R9</p>
-              </div>
-            </div>
+      <section className="section-padding bg-white/55">
+        <div className="container-modern">
+          <div className="grid gap-6 lg:grid-cols-3">
+            {contactMethods.map((method) => {
+              const Icon = method.icon;
+              const content = (
+                <>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blush/70 text-xl text-espresso transition group-hover:bg-espresso group-hover:text-white">
+                    <Icon />
+                  </div>
+                  <p className="mt-7 text-sm font-bold uppercase tracking-[0.18em] text-rose-dark">{method.label}</p>
+                  <p className="mt-2 text-xl font-bold text-espresso">{method.value}</p>
+                  <p className="mt-3 text-sm leading-6 text-muted">{method.detail}</p>
+                </>
+              );
 
-            <div className="flex items-start space-x-4">
-              <FaPhone className="text-[#5C2E2C] text-2xl mt-1" />
-              <div>
-                <h3 className="text-xl font-semibold text-[#5C2E2C] mb-2">Phone</h3>
-                <p className="text-gray-700">(780) 758-8776</p>
-              </div>
-            </div>
+              return method.href ? (
+                <a key={method.label} href={method.href} className="card-modern card-modern-hover group">
+                  {content}
+                </a>
+              ) : (
+                <div key={method.label} className="card-modern group">
+                  {content}
+                </div>
+              );
+            })}
+          </div>
 
-            <div className="flex items-start space-x-4">
-              <FaClock className="text-[#5C2E2C] text-2xl mt-1" />
-              <div>
-                <h3 className="text-xl font-semibold text-[#5C2E2C] mb-2">Business Hours</h3>
-                <div className="space-y-2">
-                  {businessHours.map((schedule) => (
-                    <div key={schedule.day} className="flex justify-between">
-                      <span className="text-gray-700 w-32">{schedule.day}</span>
-                      <span className="text-gray-700">{schedule.hours}</span>
-                    </div>
-                  ))}
+          <div className="mt-14 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+            <div className="card-modern">
+              <div className="flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-espresso text-white">
+                  <FaClock />
+                </div>
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-[0.18em] text-rose-dark">Appointments</p>
+                  <h2 className="font-display text-3xl font-semibold text-espresso">Plan your meeting</h2>
                 </div>
               </div>
+              <div className="mt-8 space-y-3">
+                {availability.map((item) => (
+                  <div key={item.label} className="rounded-2xl bg-sand/60 px-5 py-4">
+                    <p className="text-sm font-bold uppercase tracking-[0.14em] text-espresso/60">{item.label}</p>
+                    <p className="mt-1 font-semibold leading-7 text-espresso">{item.value}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8 rounded-[1.5rem] bg-espresso p-6 text-white">
+                <p className="text-sm leading-7 text-white/70">
+                  Meetings are available at your place of business or another agreed location. Many engagements can also be completed electronically.
+                </p>
+                <Link href="/resources" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-rose-light transition hover:gap-3">
+                  Prepare with a checklist <FaArrowRight className="text-xs" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="card-modern bg-espresso text-white">
+              <div className="flex items-center gap-4">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-rose-light">
+                  <FaCalendarCheck />
+                </div>
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-[0.18em] text-rose-light">How it works</p>
+                  <h2 className="font-display text-3xl font-semibold">Book with confidence</h2>
+                </div>
+              </div>
+              <div className="mt-9 space-y-4">
+                {appointmentSteps.map(([step, description], index) => (
+                  <div key={step} className="flex gap-5 rounded-[1.5rem] bg-white/[0.07] p-5 ring-1 ring-white/10">
+                    <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-white font-display text-lg font-semibold text-espresso">
+                      {index + 1}
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-white">{step}</h3>
+                      <p className="mt-2 text-sm leading-7 text-white/70">{description}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a href="tel:+17807588776" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-bold text-espresso transition hover:-translate-y-0.5 hover:bg-cream">
+                  Call or text <FaArrowRight className="text-xs" />
+                </a>
+                <a href="mailto:info@everybeancounts.ca" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
+                  Email us <FaArrowRight className="text-xs" />
+                </a>
+              </div>
             </div>
           </div>
-
-          {/* Map */}
-          <div className="h-[500px] bg-gray-100 rounded-lg overflow-hidden">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2372.5476972124397!2d-113.4859878!3d53.4847499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53a019c8db6f9b8d%3A0x77b8e5f413bd401e!2s4408%2097%20St%20NW%2C%20Edmonton%2C%20AB%20T6E%205R9%2C%20Canada!5e0!3m2!1sen!2s!4v1710437547975!5m2!1sen!2s"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={true}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            ></iframe>
-          </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

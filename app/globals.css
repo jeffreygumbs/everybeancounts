@@ -1,3 +1,102 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(217, 180, 184, 0.18), transparent 34rem),
+      radial-gradient(circle at 85% 10%, rgba(200, 150, 90, 0.11), transparent 28rem);
+  }
+
+  ::selection {
+    @apply bg-rose text-white;
+  }
+
+  a, button {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose;
+  }
+}
+
+@layer components {
+  .container-modern {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-padding {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex max-w-full items-center gap-2 rounded-full border border-rose/20 bg-white/70 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.16em] text-rose-dark shadow-sm backdrop-blur sm:text-xs sm:tracking-[0.22em];
+  }
+
+  .display-xl {
+    @apply font-display text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-espresso sm:text-6xl lg:text-7xl;
+  }
+
+  .display-lg {
+    @apply font-display text-4xl font-semibold leading-tight tracking-[-0.025em] text-espresso sm:text-5xl;
+  }
+
+  .display-md {
+    @apply font-display text-3xl font-semibold leading-tight tracking-[-0.02em] text-espresso sm:text-4xl;
+  }
+
+  .lead {
+    @apply text-lg leading-8 text-muted sm:text-xl sm:leading-9;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-espresso px-6 py-3.5 text-sm font-bold text-white shadow-card transition duration-300 hover:-translate-y-0.5 hover:bg-rose-dark hover:shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-espresso/15 bg-white/75 px-6 py-3.5 text-sm font-bold text-espresso shadow-sm backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-rose/30 hover:bg-white hover:text-rose-dark;
+  }
+
+  .card-modern {
+    @apply rounded-[2rem] border border-espresso/10 bg-white/85 p-7 shadow-card backdrop-blur transition duration-300;
+  }
+
+  .card-modern-hover {
+    @apply hover:-translate-y-1 hover:border-rose/25 hover:shadow-soft;
+  }
+
+  .surface-muted {
+    @apply rounded-[2.5rem] bg-sand/70 ring-1 ring-espresso/5;
+  }
+
+  .page-hero {
+    @apply relative overflow-hidden bg-espresso text-white;
+  }
+
+  .page-hero > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-hero::before {
+    content: '';
+    pointer-events: none;
+    @apply absolute inset-0 opacity-70;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(169, 103, 112, 0.42), transparent 24rem),
+      radial-gradient(circle at 82% 30%, rgba(200, 150, 90, 0.28), transparent 22rem),
+      linear-gradient(135deg, rgba(29, 15, 13, 0.92), rgba(43, 23, 20, 0.9));
+  }
+
+  .page-hero::after {
+    content: '';
+    @apply absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-rose-light via-white to-gold bg-clip-text text-transparent;
+  }
+}

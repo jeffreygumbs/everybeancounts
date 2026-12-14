@@ -1,227 +1,262 @@
 'use client';
 
-import Image from 'next/image';
-import Bannar1 from '@/public/Banner-1.svg';
-import backGround from '@/public/background.svg';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { FaArrowRight, FaCalculator, FaCheckCircle, FaFileInvoiceDollar, FaHandshake, FaLeaf, FaPhoneAlt } from 'react-icons/fa';
 import MotionWrapper from './components/motion/MotionWrapper';
-import { scaleOnHover, staggerContainer, cardVariants } from './components/motion/variants';
+import { staggerContainer, cardVariants } from './components/motion/variants';
 import AnimatedBanner from './components/AnimatedBanner';
 
-export default function Home() {
-  const serviceCards = [
-    {
-      title: "Corporate Taxes",
-      description: "Comprehensive corporate tax services tailored to your business needs",
-      href: "/services/corporate-taxes"
-    },
-    {
-      title: "Payroll",
-      description: "Efficient payroll management and processing services",
-      href: "/services/payroll"
-    },
-    {
-      title: "Bookkeeping",
-      description: "Detailed and accurate bookkeeping services",
-      href: "/services/bookkeeping"
-    },
-    {
-      title: "Accounting",
-      description: "Professional accounting services for businesses of all sizes",
-      href: "/services/accounting"
-    },
-    {
-      title: "Incorporation",
-      description: "Business incorporation and registration services",
-      href: "/services/incorporation"
-    },
-    {
-      title: "Personal Taxes",
-      description: "Personal tax return preparation and planning",
-      href: "/services/personal-taxes"
-    }
-  ];
+const serviceCards = [
+  {
+    title: 'Corporate Taxes',
+    description: 'Strategic tax preparation, planning, and financial statements tailored to your business.',
+    href: '/services/corporate-taxes',
+    icon: FaFileInvoiceDollar,
+  },
+  {
+    title: 'Payroll',
+    description: 'Accurate payroll processing, remittances, and year-end reporting without the stress.',
+    href: '/services/payroll',
+    icon: FaCalculator,
+  },
+  {
+    title: 'Bookkeeping',
+    description: 'Organized books, clear reporting, and reliable records that support better decisions.',
+    href: '/services/bookkeeping',
+    icon: FaCheckCircle,
+  },
+  {
+    title: 'Accounting',
+    description: 'Professional accounting support for companies at every stage of growth.',
+    href: '/services/accounting',
+    icon: FaFileInvoiceDollar,
+  },
+  {
+    title: 'Incorporation',
+    description: 'Business incorporation and registration guidance that starts you on the right foundation.',
+    href: '/services/incorporation',
+    icon: FaHandshake,
+  },
+  {
+    title: 'Personal Taxes',
+    description: 'Careful personal tax preparation designed to maximize accuracy and peace of mind.',
+    href: '/services/personal-taxes',
+    icon: FaLeaf,
+  },
+];
 
+const differentiators = [
+  {
+    title: 'Fair pricing',
+    description: 'Billing based on time, complexity, and work completed, so costs align with the work actually required.',
+  },
+  {
+    title: 'Precision review',
+    description: 'A rigorous review process helps ensure your records are complete, accurate, and ready when you need them.',
+  },
+  {
+    title: 'Personal attention',
+    description: 'Your accountant understands your file from start to finish, so advice is grounded in your real business.',
+  },
+  {
+    title: 'Professional care',
+    description: 'Extensive training and high standards shape a responsive, dependable client experience.',
+  },
+];
+
+const steps = [
+  ['01', 'Discover', 'We learn how your business operates and where your accounting friction lives.'],
+  ['02', 'Organize', 'We bring structure to your books, payroll, tax documents, and reporting rhythm.'],
+  ['03', 'Optimize', 'We help you plan ahead, stay compliant, and make more confident financial decisions.'],
+];
+
+export default function Home() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="min-h-screen bg-gradient-to-b from-white to-[#EDCFD1]/10 pt-24">
-        <div className="container mx-auto px-4 py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <MotionWrapper type="slide" direction="left" className="space-y-6">
-              <h1 className="text-3xl md:text-5xl font-bold">
-                <span className="text-[#5C2E2C]">Welcome to </span>
-                <span className="text-[#EDCFD1]">Every Bean Counts</span>
-                <span className="text-[#5C2E2C]">!</span>
-              </h1>
-              <p className="text-[#5C2E2C] text-lg md:text-xl leading-relaxed">
-                We are your Edmonton accountants specializing in small business tax, 
-                financial statement preparation, bookkeeping, payroll, private health 
-                services plans, and personal tax returns.
-              </p>
-              <motion.a 
-                href="/contact" 
-                className="inline-block bg-[#CB9FA5] border-[#CB9FA5] border-2 
-                         hover:bg-[#EDCED0] hover:border-[#EDCED0] text-white 
-                         font-bold py-3 px-8 rounded-lg transition-colors"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Contact Us
-              </motion.a>
-            </MotionWrapper>
-            <MotionWrapper type="slide" direction="right">
-              <AnimatedBanner />
-            </MotionWrapper>
-          </div>
-        </div>
-      </section>
-
-      {/* News Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <MotionWrapper className="max-w-3xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-bold text-[#5C2E2C] mb-8">Latest Updates</h2>
-            <motion.div 
-              className="bg-white rounded-lg shadow-lg p-6"
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <h3 className="text-xl font-semibold text-[#5C2E2C] mb-2">2023 PERSONAL TAX RETURNS</h3>
-              <p className="text-gray-700 mb-4">
-                The CRA will begin accepting E-filed personal tax returns as of February 20th, 2024. Your tax returns can be dropped off or submitted online to us as soon as you receive all of your slips, and we will prepare your return ready to submit on the 20th. Tax refunds are normally processed by the CRA within 5 – 10 business days.
-              </p>
-              <p className="text-gray-700">
-                Please note the slight increase in prices for personal tax returns. A basic return starts at $99.95, and business or rental forms on a personal return start at $89.95. Clients with less than $20,000 total income will receive a discounted rate on their invoice.
-              </p>
-            </motion.div>
-          </MotionWrapper>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="py-16 bg-[#EDCFD1]/10">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <MotionWrapper className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-[#5C2E2C] mb-12">Our Services</h2>
-              <p className="text-lg text-[#5C2E2C] max-w-3xl mx-auto">
-                At <span className="font-semibold">Every Bean Counts</span> we know how stressful paperwork and taxes can be. We&#39;re here to <span className="font-semibold">reduce your stress</span> and help you <span className="font-semibold">focus on what you do best</span>.
-              </p>
-            </MotionWrapper>
-
-            {/* Service Buttons Grid */}
-            <motion.div 
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-              variants={staggerContainer}
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-            >
-              {serviceCards.map((service, index) => (
-                <motion.a 
-                  key={index}
-                  href={service.href} 
-                  className="group"
-                  variants={cardVariants}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <div className="bg-white rounded-xl shadow-lg p-8 transition-all duration-300 hover:shadow-xl">
-                    <h3 className="text-2xl font-bold text-[#5C2E2C] mb-4 group-hover:text-[#CB9FA5]">
-                      {service.title}
-                    </h3>
-                    <p className="text-gray-700 mb-4">{service.description}</p>
-                    <div className="flex items-center text-[#CB9FA5] group-hover:text-[#5C2E2C]">
-                      <span className="text-sm font-semibold">Learn More</span>
-                      <svg className="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
+      <section className="relative overflow-hidden pt-32 sm:pt-36 lg:pt-40">
+        <div className="absolute left-1/2 top-0 -z-10 h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-rose-light/20 blur-3xl" />
+        <div className="container-modern pb-20 sm:pb-24">
+          <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_0.98fr]">
+            <MotionWrapper type="slide" direction="left" className="space-y-8">
+              <div className="eyebrow">
+                <span className="h-2 w-2 rounded-full bg-gold" />
+                Edmonton small business accountants
+              </div>
+              <div className="space-y-6">
+                <h1 className="display-xl">
+                  Accounting that helps every bean count.
+                </h1>
+                <p className="lead max-w-2xl">
+                  Modern, meticulous accounting for small businesses and individuals — from bookkeeping and payroll to corporate tax, personal tax, and incorporation.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Link href="/contact" className="btn-primary">
+                  Book a consultation <FaArrowRight className="text-xs" />
+                </Link>
+                <Link href="/services" className="btn-secondary">
+                  Explore services
+                </Link>
+              </div>
+              <div className="grid max-w-2xl grid-cols-3 divide-x divide-espresso/10 rounded-[1.5rem] border border-espresso/10 bg-white/70 py-5 shadow-sm backdrop-blur">
+                {[
+                  ['14+', 'years experience'],
+                  ['1:1', 'personal attention'],
+                  ['E-file', 'available'],
+                ].map(([value, label]) => (
+                  <div key={label} className="px-2 text-center sm:px-6">
+                    <p className="font-display text-xl font-semibold text-espresso sm:text-3xl">{value}</p>
+                    <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-xs sm:tracking-[0.14em]">{label}</p>
                   </div>
-                </motion.a>
-              ))}
-            </motion.div>
+                ))}
+              </div>
+            </MotionWrapper>
 
-            {/* Additional Services List */}
-            <MotionWrapper className="mt-16">
-              <motion.div 
-                className="bg-white rounded-xl shadow-lg p-8"
-                whileHover={{ scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <h3 className="text-xl font-bold text-[#5C2E2C] mb-6">Additional Services</h3>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <li className="flex items-center text-gray-700">
-                    <svg className="w-5 h-5 mr-2 text-[#CB9FA5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Financial Statement Preparation
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <svg className="w-5 h-5 mr-2 text-[#CB9FA5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Business Advisory Services
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <svg className="w-5 h-5 mr-2 text-[#CB9FA5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Private Health Services Plans
-                  </li>
-                  <li className="flex items-center text-gray-700">
-                    <svg className="w-5 h-5 mr-2 text-[#CB9FA5]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                    </svg>
-                    Tax Planning & Consulting
-                  </li>
-                </ul>
-              </motion.div>
+            <MotionWrapper type="slide" direction="right" className="relative">
+              <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-rose/25 via-gold/10 to-transparent blur-2xl" />
+              <div className="relative overflow-hidden rounded-[2.5rem] border border-white/80 bg-white/70 p-5 shadow-soft backdrop-blur-xl sm:p-8">
+                <div className="absolute right-8 top-8 rounded-full bg-espresso px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-card">
+                  Est. Edmonton
+                </div>
+                <AnimatedBanner />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-3xl bg-espresso p-5 text-white">
+                    <p className="text-sm text-white/65">Starting at</p>
+                    <p className="mt-1 font-display text-3xl font-semibold">$99.95</p>
+                    <p className="mt-2 text-sm text-white/70">personal tax returns</p>
+                  </div>
+                  <div className="rounded-3xl bg-blush/70 p-5">
+                    <p className="text-sm text-espresso/65">Corporate services</p>
+                    <p className="mt-1 font-display text-3xl font-semibold text-espresso">$995+</p>
+                    <p className="mt-2 text-sm text-espresso/70">statements and tax returns</p>
+                  </div>
+                </div>
+              </div>
             </MotionWrapper>
           </div>
         </div>
       </section>
 
-      {/* What Makes Us Unique Section */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <h2 className="text-2xl md:text-3xl font-bold text-[#5C2E2C] mb-12 text-center">What makes Every Bean Counts unique:</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-            <div className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <h3 className="text-xl font-bold text-[#5C2E2C] mb-4">PRICE</h3>
-              <p className="text-gray-700">
-                Save up to 40% compared to other small and medium-sized accounting firms. At Every Bean Counts we bill based on time, complexity, and work done, using a model that ensures you are never overcharged as you may be with fixed price accountants.
+      <section className="section-padding bg-white/60">
+        <div className="container-modern">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <MotionWrapper>
+              <p className="eyebrow">What we do</p>
+              <h2 className="display-lg mt-5">Everything your business needs to stay organized.</h2>
+            </MotionWrapper>
+            <MotionWrapper delay={0.1}>
+              <p className="lead">
+                Paperwork and taxes can pull you away from the work only you can do. Every Bean Counts brings the process, precision, and personal attention needed to lighten that load.
               </p>
-            </div>
-            <div className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <h3 className="text-xl font-bold text-[#5C2E2C] mb-4">PRECISION</h3>
-              <p className="text-gray-700">
-                Every Bean Counts uses a very effective review system. Ensuring the accuracy of our work is of the utmost importance to us.
-              </p>
-            </div>
-            <div className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <h3 className="text-xl font-bold text-[#5C2E2C] mb-4">PERSONAL SERVICE</h3>
-              <p className="text-gray-700">
-                Our accountants work directly on your file from start to finish and gain a thorough understanding of your business.
-              </p>
-            </div>
-            <div className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-              <h3 className="text-xl font-bold text-[#5C2E2C] mb-4">PROFESSIONALISM</h3>
-              <p className="text-gray-700">
-                All accountants at Every Bean Counts have been trained extensively to ensure the highest level of professionalism.
-              </p>
+            </MotionWrapper>
+          </div>
+
+          <motion.div
+            className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+            variants={staggerContainer}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
+            {serviceCards.map((service) => {
+              const Icon = service.icon;
+              return (
+                <motion.div key={service.title} variants={cardVariants}>
+                  <Link href={service.href} className="card-modern card-modern-hover group block h-full">
+                    <div className="flex items-start justify-between gap-6">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blush/70 text-xl text-espresso transition group-hover:bg-espresso group-hover:text-white">
+                        <Icon />
+                      </div>
+                      <span className="rounded-full border border-espresso/10 p-3 text-espresso/45 transition group-hover:translate-x-1 group-hover:border-rose/30 group-hover:text-rose-dark">
+                        <FaArrowRight />
+                      </span>
+                    </div>
+                    <h3 className="mt-8 font-display text-2xl font-semibold text-espresso">{service.title}</h3>
+                    <p className="mt-3 leading-7 text-muted">{service.description}</p>
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container-modern">
+          <div className="surface-muted relative overflow-hidden px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+            <div className="absolute right-0 top-0 h-56 w-56 translate-x-1/3 -translate-y-1/3 rounded-full bg-rose-light/30 blur-3xl" />
+            <div className="relative grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+              <div>
+                <p className="eyebrow">Latest update</p>
+                <h2 className="display-md mt-5">Personal tax returns, prepared with care.</h2>
+                <p className="mt-5 leading-8 text-muted">
+                  Personal tax returns start at $99.95, with business or rental forms on a personal return starting at $89.95. Clients with less than $20,000 total income may receive a discounted rate.
+                </p>
+                <p className="mt-4 text-sm leading-7 text-muted">
+                  Submit your slips as soon as they are available so your return can be prepared promptly. CRA processing times vary.
+                </p>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {steps.map(([number, title, description]) => (
+                  <div key={number} className="rounded-[1.75rem] bg-white/80 p-6 shadow-sm ring-1 ring-espresso/5">
+                    <p className="font-display text-4xl font-semibold text-rose">{number}</p>
+                    <h3 className="mt-5 font-bold text-espresso">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-16 bg-[#5C2E2C] text-white">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-2xl md:text-3xl font-bold mb-4">780-758-8776</p>
-          <p className="text-xl mb-2">Professional Service, at a Reasonable Price!</p>
-          <p className="text-lg italic">Taking Care of Our Clients, One Bean at a Time.</p>
+      <section className="section-padding bg-espresso text-white">
+        <div className="container-modern">
+          <div className="max-w-3xl">
+            <p className="eyebrow border-white/15 bg-white/10 text-rose-light">Why clients choose us</p>
+            <h2 className="mt-5 font-display text-4xl font-semibold leading-tight tracking-[-0.025em] sm:text-5xl">
+              Big-firm rigor, small-firm attention.
+            </h2>
+          </div>
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {differentiators.map((item, index) => (
+              <MotionWrapper key={item.title} delay={index * 0.08} className="h-full">
+                <div className="h-full rounded-[2rem] border border-white/10 bg-white/[0.07] p-7 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/[0.1]">
+                  <p className="font-display text-5xl font-semibold text-rose-light/60">{String(index + 1).padStart(2, '0')}</p>
+                  <h3 className="mt-7 text-xl font-bold">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-white/70">{item.description}</p>
+                </div>
+              </MotionWrapper>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container-modern">
+          <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-rose-dark via-rose to-gold p-8 text-white shadow-glow sm:p-12 lg:p-16">
+            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/15 blur-2xl" />
+            <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-sm font-bold uppercase tracking-[0.22em] text-white/70">Ready when you are</p>
+                <h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">
+                  Let’s make your accounting feel lighter.
+                </h2>
+                <p className="mt-4 text-lg leading-8 text-white/80">
+                  Professional service at a reasonable price — with care, clarity, and meticulous follow-through.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-bold text-espresso transition hover:-translate-y-0.5 hover:bg-cream">
+                  Contact us <FaArrowRight className="text-xs" />
+                </Link>
+                <a href="tel:+17807588776" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
+                  <FaPhoneAlt /> (780) 758-8776
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </>

@@ -7,22 +7,22 @@ import Image from 'next/image';
 
 const benefits = [
   {
-    icon: <FaBriefcase className="text-3xl text-[#5C2E2C]" />,
+    icon: <FaBriefcase className="text-3xl text-espresso" />,
     title: "Competitive Wages",
     description: "We offer competitive compensation packages that reflect your skills and experience"
   },
   {
-    icon: <FaMedkit className="text-3xl text-[#5C2E2C]" />,
+    icon: <FaMedkit className="text-3xl text-espresso" />,
     title: "Private Health Plan",
     description: "Comprehensive health benefits to take care of you and your family"
   },
   {
-    icon: <FaGraduationCap className="text-3xl text-[#5C2E2C]" />,
+    icon: <FaGraduationCap className="text-3xl text-espresso" />,
     title: "Professional Growth",
     description: "Gain experience in various aspects of accounting in a supportive environment"
   },
   {
-    icon: <FaHandshake className="text-3xl text-[#5C2E2C]" />,
+    icon: <FaHandshake className="text-3xl text-espresso" />,
     title: "Friendly Environment",
     description: "Work in a positive, collaborative, and welcoming workplace"
   }
@@ -57,20 +57,20 @@ export default function Employment() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-cream">
       {/* Hero Section */}
       <motion.div 
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="bg-gradient-to-r from-[#5C2E2C] to-[#CB9FA5] text-white py-20"
+        className="page-hero pt-32 pb-20"
       >
-        <div className="container mx-auto px-4">
+        <div className="container-modern">
           <motion.h1 
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-4xl md:text-5xl font-bold text-center mb-6"
+            className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-[-0.03em] text-center mb-6"
           >
             Employment Opportunities
           </motion.h1>
@@ -85,7 +85,7 @@ export default function Employment() {
         </div>
       </motion.div>
 
-      <div className="container mx-auto px-4 py-16">
+      <div className="container-modern py-16">
         {/* Introduction */}
         <motion.div 
           initial={{ opacity: 0 }}
@@ -93,7 +93,7 @@ export default function Employment() {
           viewport={{ once: true }}
           className="max-w-4xl mx-auto mb-16 text-center"
         >
-          <p className="text-lg text-gray-700 leading-relaxed">
+          <p className="text-lg text-muted leading-relaxed">
             Every Bean Counts is always looking for talented individuals! Check our employment opportunities listed
             below to see if we have something that suits your needs.
           </p>
@@ -108,7 +108,7 @@ export default function Employment() {
           className="mb-16"
         >
           <motion.h2 
-            className="text-3xl font-bold text-[#5C2E2C] mb-12 text-center"
+            className="font-display text-3xl font-semibold text-espresso mb-12 text-center"
             variants={itemVariants}
           >
             Why Work With Us?
@@ -119,13 +119,13 @@ export default function Employment() {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300"
+                className="card-modern text-center hover:shadow-xl transition-shadow duration-300"
               >
                 <div className="flex justify-center mb-4">
                   {benefit.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-[#5C2E2C] mb-3">{benefit.title}</h3>
-                <p className="text-gray-700">{benefit.description}</p>
+                <h3 className="text-xl font-bold text-espresso mb-3">{benefit.title}</h3>
+                <p className="text-muted">{benefit.description}</p>
               </motion.div>
             ))}
           </div>
@@ -142,7 +142,7 @@ export default function Employment() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl font-bold text-[#5C2E2C] mb-8 text-center"
+            className="font-display text-3xl font-semibold text-espresso mb-8 text-center"
           >
             Current Positions Available
           </motion.h2>
@@ -155,15 +155,15 @@ export default function Employment() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
-                className="bg-white rounded-lg shadow-lg p-8 mb-8"
+                className="card-modern mb-8"
               >
-                <h3 className="text-2xl font-semibold text-[#5C2E2C] mb-4">{position.title}</h3>
-                <ul className="list-disc list-inside space-y-2 text-gray-700 mb-6">
+                <h3 className="font-display text-2xl font-semibold text-espresso mb-4">{position.title}</h3>
+                <ul className="list-disc list-inside space-y-2 text-muted mb-6">
                   {position.requirements.map((req, idx) => (
                     <li key={idx}>{req}</li>
                   ))}
                 </ul>
-                <p className="text-gray-700">
+                <p className="text-muted">
                   For this position, we offer competitive wages, a private health plan, a great way to get
                   experience in several different aspects of accounting, and a friendly environment to work in.
                 </p>
@@ -178,15 +178,15 @@ export default function Employment() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8"
+          className="text-center max-w-4xl mx-auto card-modern"
         >
-          <h2 className="text-2xl font-bold text-[#5C2E2C] mb-4">Ready to Join Our Team?</h2>
-          <p className="text-lg text-gray-700 mb-6">
+          <h2 className="font-display text-2xl font-semibold text-espresso mb-4">Ready to Join Our Team?</h2>
+          <p className="text-lg text-muted mb-6">
             Please contact us to learn more about our current opportunities.
           </p>
           <div className="space-y-2">
-            <p className="text-xl font-semibold text-[#5C2E2C]">Call Us: (780) 758-8776</p>
-            <p className="text-gray-600 italic">Taking Care of Our Clients, One Bean at a Time.</p>
+            <p className="text-xl font-bold text-espresso">Call Us: (780) 758-8776</p>
+            <p className="text-muted italic">Taking Care of Our Clients, One Bean at a Time.</p>
           </div>
         </motion.div>
       </div>
