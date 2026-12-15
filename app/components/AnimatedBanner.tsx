@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import accountingIllustration from '@/public/accounting-illustration.webp';
+import accountingIllustration from '@/public/accounting-illustration.svg';
 
 const bannerAnimation = {
   initial: { 
