@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { FaBook, FaChartLine, FaLaptop, FaCheckCircle, FaDollarSign, FaClock } from 'react-icons/fa';
+import { FaBook, FaChartLine, FaLaptop, FaCheckCircle, FaDollarSign } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 const features = [

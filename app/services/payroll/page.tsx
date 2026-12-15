@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { FaUserFriends, FaCalculator, FaFileAlt, FaMedkit, FaClock, FaShieldAlt } from 'react-icons/fa';
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 const payrollServices = [

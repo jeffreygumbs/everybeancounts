@@ -12,10 +12,6 @@ function Nav() {
   const pathname = usePathname()
 
   useEffect(() => {
-    setIsOpen(false)
-  }, [pathname])
-
-  useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : ''
 
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -104,6 +100,7 @@ function Nav() {
                 <Link
                   key={link.name}
                   href={link.url}
+                  onClick={() => setIsOpen(false)}
                   className={`block rounded-2xl px-5 py-4 text-lg font-semibold transition ${
                     active ? 'bg-espresso text-white' : 'bg-white/70 text-espresso hover:bg-white'
                   }`}
@@ -117,7 +114,7 @@ function Nav() {
             <a href="tel:+17807588776" className="btn-secondary w-full">
               Call (780) 758-8776
             </a>
-            <Link href="/contact" className="btn-primary w-full">
+            <Link href="/contact" className="btn-primary w-full" onClick={() => setIsOpen(false)}>
               Book a consultation
             </Link>
           </div>

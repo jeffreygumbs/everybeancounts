@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import { FaCalculator, FaFileAlt, FaChartLine, FaCheckCircle, FaPhone } from 'react-icons/fa';
-import Image from 'next/image';
+import { FaCalculator, FaFileAlt, FaChartLine, FaCheckCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import MotionWrapper from '../../components/motion/MotionWrapper';
 

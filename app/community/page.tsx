@@ -2,9 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaRecycle, FaLightbulb, FaTree, FaHandHoldingHeart, FaGlobe } from 'react-icons/fa';
-import Image from 'next/image';
-import Link from 'next/link';
+import { FaRecycle, FaLightbulb, FaTree } from 'react-icons/fa';
 
 const environmentalSteps = [
   { icon: <FaRecycle />, text: "Recycling all plastics, cardboards, bottles and cans, and non-confidential papers" },

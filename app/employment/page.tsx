@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaBriefcase, FaUserTie, FaMedkit, FaGraduationCap, FaHandshake } from 'react-icons/fa';
-import Image from 'next/image';
+import { FaBriefcase, FaMedkit, FaGraduationCap, FaHandshake } from 'react-icons/fa';
 
 const benefits = [
   {
