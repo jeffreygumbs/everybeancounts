@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { motion } from 'framer-motion'
 import logo from '@/public/EBC-Logo.svg'
 import { links } from '@/lib/data'
 
@@ -46,13 +47,20 @@ function Nav() {
                   <Link
                     key={link.name}
                     href={link.url}
-                    className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    className={`relative rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
                       active
-                        ? 'bg-espresso text-white shadow-card'
+                        ? 'text-white'
                         : 'text-espresso/75 hover:bg-white hover:text-espresso hover:shadow-sm'
                     }`}
                   >
-                    {link.name}
+                    {active && (
+                      <motion.span
+                        layoutId="desktop-nav-active-pill"
+                        className="absolute inset-0 rounded-full bg-espresso shadow-card"
+                        transition={{ type: 'spring', stiffness: 420, damping: 36, mass: 0.8 }}
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
                   </Link>
                 )
               })}
