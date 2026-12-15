@@ -28,17 +28,6 @@ const bannerAnimation = {
   }
 };
 
-const floatAnimation = {
-  animate: {
-    y: [0, -10, 0],
-    transition: {
-      duration: 4,
-      repeat: Infinity,
-      ease: "easeInOut"
-    }
-  }
-};
-
 export default function AnimatedBanner() {
   return (
     <motion.div
@@ -48,11 +37,7 @@ export default function AnimatedBanner() {
       animate="animate"
       whileHover="hover"
     >
-      <motion.div
-        className="w-full h-full"
-        variants={floatAnimation}
-        animate="animate"
-      >
+      <div className="h-full w-full">
         <Image
           src={accountingIllustration}
           alt="Every Bean Counts illustration"
@@ -60,7 +45,7 @@ export default function AnimatedBanner() {
           className="object-contain"
           priority
         />
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
