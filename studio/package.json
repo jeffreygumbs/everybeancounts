@@ -1,0 +1,28 @@
+{
+  "name": "every-bean-counts-studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "schema:deploy": "sanity schema deploy"
+  },
+  "dependencies": {
+    "@sanity/vision": "6.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "6.28.2",
+    "styled-components": "6.7.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "smol-toml": "1.9.1",
+    "minimatch": "11.0.13",
+    "js-yaml": "file:vendor/js-yaml-shim"
+  }
+}

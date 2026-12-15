@@ -2,42 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { FaArrowRight, FaCalendarCheck, FaClock, FaEnvelope, FaMapMarkerAlt, FaPhone } from 'react-icons/fa';
 import type { IconType } from 'react-icons';
-
-const availability = [
-  { label: 'Appointment availability', value: 'Monday – Friday, 9 a.m. – 6 p.m.' },
-  { label: 'Office hours', value: 'By appointment only' },
-  { label: 'Meeting location', value: 'Your place of business or another agreed location' },
-  { label: 'Outside regular hours', value: 'Limited accommodation may be available when necessary' },
-];
-
-const contactMethods: Array<{
-  icon: IconType;
-  label: string;
-  value: string;
-  detail: string;
-  href?: string;
-}> = [
-  {
-    icon: FaPhone,
-    label: 'Phone or text',
-    value: '(780) 758-8776',
-    detail: 'Call or text to arrange a convenient appointment time.',
-    href: 'tel:+17807588776',
-  },
-  {
-    icon: FaEnvelope,
-    label: 'Email',
-    value: 'info@everybeancounts.ca',
-    detail: 'Send questions, documents, or appointment requests.',
-    href: 'mailto:info@everybeancounts.ca',
-  },
-  {
-    icon: FaMapMarkerAlt,
-    label: 'Service area',
-    value: 'Edmonton, Alberta',
-    detail: 'Serving Edmonton and clients across Canada electronically.',
-  },
-];
+import { getSiteSettings } from '@/lib/sanity/fetch';
 
 const appointmentSteps = [
   ['Reach out', 'Call, text, or email us with the service you need and your preferred appointment time.'],
@@ -45,7 +10,48 @@ const appointmentSteps = [
   ['Prepare your documents', 'Use the relevant checklist to gather your records before your appointment or submission.'],
 ];
 
-export default function Contact() {
+export default async function Contact() {
+  const settings = await getSiteSettings()
+  const phone = settings?.phone || '(780) 758-8776'
+  const email = settings?.email || 'info@everybeancounts.ca'
+  const phoneHref = `tel:+1${phone.replace(/\D/g, '').replace(/^1/, '')}`
+  const emailHref = `mailto:${email}`
+
+  const availability = [
+    { label: 'Appointment availability', value: settings?.hoursSummary || 'Monday – Friday, 9 a.m. – 6 p.m.' },
+    { label: 'Office hours', value: 'By appointment only' },
+    { label: 'Meeting location', value: 'Your place of business or another agreed location' },
+    { label: 'Outside regular hours', value: 'Limited accommodation may be available when necessary' },
+  ];
+
+  const contactMethods: Array<{
+    icon: IconType;
+    label: string;
+    value: string;
+    detail: string;
+    href?: string;
+  }> = [
+    {
+      icon: FaPhone,
+      label: 'Phone or text',
+      value: phone,
+      detail: 'Call or text to arrange a convenient appointment time.',
+      href: phoneHref,
+    },
+    {
+      icon: FaEnvelope,
+      label: 'Email',
+      value: email,
+      detail: 'Send questions, documents, or appointment requests.',
+      href: emailHref,
+    },
+    {
+      icon: FaMapMarkerAlt,
+      label: 'Service area',
+      value: 'Edmonton, Alberta',
+      detail: settings?.locationSummary || 'Serving Edmonton and clients across Canada electronically.',
+    },
+  ];
   return (
     <main>
       <section className="page-hero pt-32">
@@ -111,7 +117,7 @@ export default function Contact() {
               </div>
               <div className="mt-8 rounded-[1.5rem] bg-espresso p-6 text-white">
                 <p className="text-sm leading-7 text-white/70">
-                  Meetings are available at your place of business or another agreed location. Many engagements can also be completed electronically.
+                  {settings?.appointmentNote || 'Meetings are available at your place of business or another agreed location. Many engagements can also be completed electronically.'}
                 </p>
                 <Link href="/resources" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-rose-light transition hover:gap-3">
                   Prepare with a checklist <FaArrowRight className="text-xs" />
@@ -143,10 +149,10 @@ export default function Contact() {
                 ))}
               </div>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="tel:+17807588776" className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-bold text-espresso transition hover:-translate-y-0.5 hover:bg-cream">
+                <a href={phoneHref} className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-bold text-espresso transition hover:-translate-y-0.5 hover:bg-cream">
                   Call or text <FaArrowRight className="text-xs" />
                 </a>
-                <a href="mailto:info@everybeancounts.ca" className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
+                <a href={emailHref} className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10">
                   Email us <FaArrowRight className="text-xs" />
                 </a>
               </div>

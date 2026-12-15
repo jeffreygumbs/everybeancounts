@@ -1,0 +1,9 @@
+{
+  "name": "js-yaml-security-shim",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "dependencies": {
+    "yaml": "2.9.1"
+  }
+}

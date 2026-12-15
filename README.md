@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Every Bean Counts website
 
-## Getting Started
+A production Next.js marketing website for Every Bean Counts, with editable content managed in Sanity CMS.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The website runs at `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Sanity CMS
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+The Sanity project is configured for:
 
-## Learn More
+- Project ID: `bjbvdt9u`
+- Dataset: `production`
+- Studio source: `studio/`
 
-To learn more about Next.js, take a look at the following resources:
+Useful Studio commands:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+cd studio
+npm install
+npm run dev          # local Studio
+npm run deploy       # hosted Studio deployment
+npm run schema:deploy
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+The hosted Studio is intended to be available at `https://everybeancounts.sanity.studio` after deployment.
 
-## Deploy on Vercel
+## Environment variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Copy `.env.example` to `.env.local` and fill in the server-only values:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```bash
+cp .env.example .env.local
+```
+
+Required variables:
+
+- `NEXT_PUBLIC_SANITY_PROJECT_ID` — public Sanity project ID
+- `NEXT_PUBLIC_SANITY_DATASET` — public dataset name
+- `SANITY_API_READ_TOKEN` — server-only Sanity viewer token used for draft previews
+- `SANITY_PREVIEW_SECRET` — long random secret for enabling Next.js Draft Mode
+- `SANITY_REVALIDATE_SECRET` — long random secret used by the revalidation webhook
+
+Never expose `SANITY_API_READ_TOKEN`, `SANITY_PREVIEW_SECRET`, or `SANITY_REVALIDATE_SECRET` through `NEXT_PUBLIC_` variables. `.env.local` is intentionally ignored by git.
+
+## Draft preview
+
+Enable preview mode with a URL like:
+
+```text
+/api/preview?secret=<SANITY_PREVIEW_SECRET>&redirect=/
+```
+
+The redirect path must be an internal path beginning with `/`; external redirects are rejected. Disable preview mode by visiting:
+
+```text
+/api/disable-preview
+```
+
+Normal production rendering uses published Sanity content only. Draft content is visible only when Draft Mode is enabled and the server-only viewer token is configured.
+
+## On-demand revalidation
+
+The site statically generates CMS-driven pages with a one-hour revalidation window. For immediate updates after publishing in Sanity, configure a Sanity webhook to POST to:
+
+```text
+https://www.everybeancounts.ca/api/revalidate?secret=<SANITY_REVALIDATE_SECRET>
+```
+
+The endpoint accepts the `_type` in the webhook payload and revalidates the matching content tag. If the document type is missing or unrecognized, it safely revalidates all CMS content tags. Secret comparison uses constant-time comparison, and write tokens are not used by the website.
+
+## CMS-managed content
+
+The following content is served from Sanity with static-generation fallbacks where appropriate:
+
+- Homepage hero, calls to action, statistics, pricing highlights, and featured services
+- Services overview, pricing cards, and all service-detail pages
+- Testimonials
+- Resource checklist index and all checklist detail pages
+- Employment postings
+- Community organizations
+- Global business contact/settings used by the footer, contact page, service pages, and checklist pages
+
+
+## Studio dependency security note
+
+The public website dependency tree currently reports zero `npm audit` vulnerabilities. The Studio is build/editing tooling rather than production website runtime code. `studio/vendor/js-yaml-shim` is a tiny local compatibility shim that lets the Sanity CLI use the maintained `yaml` parser instead of the vulnerable pinned `js-yaml@3.13.1` package while preserving the legacy `safeLoad` API expected by `@vercel/frameworks`. With that shim, both the root project and Studio audit cleanly.
+
+## Verification
+
+```bash
+npm run lint
+npm run build
+npm audit
+```

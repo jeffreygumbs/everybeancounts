@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Nav from '@/components/Nav'
 import logo from '@/public/EBC-Logo.svg'
+import { getSiteSettings } from '@/lib/sanity/fetch'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -57,11 +58,22 @@ const footerLinks = [
   { name: 'Careers', href: '/employment' },
 ]
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  const settings = await getSiteSettings()
+  const businessName = settings?.businessName || 'Every Bean Counts'
+  const phone = settings?.phone || '(780) 758-8776'
+  const email = settings?.email || 'info@everybeancounts.ca'
+  const locationSummary = settings?.locationSummary || 'Edmonton, Alberta — meetings by appointment'
+  const footerDescription = settings?.footerDescription || 'Taking care of our clients, one bean at a time.'
+  const bookingLabel = settings?.bookingCta?.label || 'Book a consultation'
+  const bookingUrl = settings?.bookingCta?.url || '/contact'
+  const phoneHref = `tel:+1${phone.replace(/\D/g, '').replace(/^1/, '')}`
+  const emailHref = `mailto:${email}`
+
   return (
     <html lang="en">
       <body className={`${inter.variable} ${playfair.variable} min-h-screen font-sans`}>
@@ -79,7 +91,7 @@ export default function RootLayout({
                   Thoughtful accounting for ambitious small businesses.
                 </p>
                 <p className="mt-4 max-w-md text-sm leading-7 text-white/70">
-                  Taking care of our clients, one bean at a time.
+                  {footerDescription}
                 </p>
               </div>
 
@@ -97,18 +109,18 @@ export default function RootLayout({
               <div className="rounded-[2rem] border border-white/10 bg-white/[0.06] p-6 backdrop-blur">
                 <h3 className="text-sm font-bold uppercase tracking-[0.22em] text-rose-light">Contact</h3>
                 <div className="mt-5 space-y-3 text-sm text-white/75">
-                  <p>Edmonton, Alberta<br />Meetings by appointment</p>
-                  <p><a href="tel:+17807588776" className="transition hover:text-white">(780) 758-8776</a></p>
-                  <p><a href="mailto:info@everybeancounts.ca" className="transition hover:text-white">info@everybeancounts.ca</a></p>
+                  <p>{locationSummary}</p>
+                  <p><a href={phoneHref} className="transition hover:text-white">{phone}</a></p>
+                  <p><a href={emailHref} className="transition hover:text-white">{email}</a></p>
                 </div>
-                <Link href="/contact" className="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-espresso transition hover:-translate-y-0.5 hover:bg-rose-light">
-                  Book a consultation
+                <Link href={bookingUrl} className="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-sm font-bold text-espresso transition hover:-translate-y-0.5 hover:bg-rose-light">
+                  {bookingLabel}
                 </Link>
               </div>
             </div>
 
             <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
-              <p>&copy; {new Date().getFullYear()} Every Bean Counts. All rights reserved.</p>
+              <p>&copy; {new Date().getFullYear()} {businessName}. All rights reserved.</p>
               <p>Professional service, at a reasonable price.</p>
             </div>
           </div>
